@@ -123,7 +123,7 @@ func (s *Stage) Run(ctxFinch context.Context) {
 	//      └──ctxClients	config.stage.workload.runtime, client group runtime
 	//
 	// The ctxClients can end before the ctxStage if, for example, a client group
-	// is conifgured to run for less than the full stage runtime. Different client
+	// is configured to run for less than the full stage runtime. Different client
 	// groups can also have different runtimes.
 	var ctxStage context.Context
 	var cancelStage context.CancelFunc
@@ -151,7 +151,7 @@ func (s *Stage) Run(ctxFinch context.Context) {
 		}
 		nClients := 0
 		for cgNo := range s.execGroups[egNo] { // --------------------------- client groups
-			log.Printf("[%s] Execution group %d, client group %d, runnning %d clients", s.cfg.Name, egNo+1, cgNo+1, len(s.execGroups[egNo][cgNo].Clients))
+			log.Printf("[%s] Execution group %d, client group %d, running %d clients", s.cfg.Name, egNo+1, cgNo+1, len(s.execGroups[egNo][cgNo].Clients))
 			nClients += len(s.execGroups[egNo][cgNo].Clients)
 			var ctxClients context.Context
 			var cancelClients context.CancelFunc

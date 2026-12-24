@@ -90,7 +90,7 @@ Finch should complete after few seconds with output similar to below (click to e
 2023/06/24 15:58:02.969392 factory.go:51: finch:...@tcp(127.0.0.1:3306)/?parseTime=true
 2023/06/24 15:58:02.972926 stage.go:62: Connected to finch:...@tcp(127.0.0.1:3306)/?parseTime=true
 2023/06/24 15:58:02.974299 stage.go:136: [setup.yaml] Running (no runtime limit)
-2023/06/24 15:58:02.974327 stage.go:152: [setup.yaml] Execution group 1, client group 1, runnning 1 clients
+2023/06/24 15:58:02.974327 stage.go:152: [setup.yaml] Execution group 1, client group 1, running 1 clients
 2023/06/24 15:58:05.980739 data.go:99: 5,001 / 100,000 = 5.0% in 3s: 1,664 rows/s (ETA 57s)
 2023/06/24 15:58:08.948397 data.go:99: 10,002 / 100,000 = 10.0% in 3s: 1,685 rows/s (ETA 53s)
 2023/06/24 15:58:12.006452 data.go:99: 15,003 / 100,000 = 15.0% in 3s: 1,635 rows/s (ETA 51s)

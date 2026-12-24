@@ -221,7 +221,7 @@ func (lm *Size) More(conn *sql.Conn) bool {
 		lm.t = time.Now()
 	}
 
-	// Every few calls, run ANALYZE TABLE to update the stats, then fech latest size
+	// Every few calls, run ANALYZE TABLE to update the stats, then fetch latest size
 	lm.n++
 	if lm.n%lm.m != 0 {
 		return true // not time to check; presume there's more to load
