@@ -172,7 +172,7 @@ func WithPort(s, p string) string {
 	return s + ":" + p
 }
 
-// Uint returns s as a unit presuming s has already been validated.
+// Uint returns s as a uint presuming s has already been validated.
 func Uint(s string) uint {
 	i, _ := strconv.ParseUint(s, 10, 64)
 	return uint(i)
@@ -188,7 +188,7 @@ const (
 	Eabort     = 0         // default (set to clear default flags)
 	Ereconnect = 1 << iota // reconnect, next iter
 	Econtinue              // don't reconnect, continue next iter
-	Esilent                // don't repot error or reconnect
+	Esilent                // don't report error or reconnect
 	Erollback              // execute ROLLBACK if in trx
 )
 

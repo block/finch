@@ -71,7 +71,7 @@ func (f *factory) setDSN() error {
 	// my.cnf
 
 	// Set values in cfg from values in my.cnf. This does not overwrite any
-	// values in cfg already set. For exmaple, if username is specified in both,
+	// values in cfg already set. For example, if username is specified in both,
 	// the default my.cnf username is ignored and the explicit cfg.Username is
 	// kept/used.
 	if f.cfg.MyCnf != "" {

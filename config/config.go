@@ -123,7 +123,7 @@ func Load(stageFiles []string, kvparams []string, dsn, db string) ([]Stage, erro
 			return nil, fmt.Errorf("in %s: %s", fileName, err)
 		}
 
-		// Chdir to confit file so relative trx file paths in the config work,
+		// Chdir to config file so relative trx file paths in the config work,
 		// e.g. "trx.file: trx/foo.sql" where trx/ is relative to the dir where
 		// the config file is located.
 		os.Chdir(filepath.Dir(fileName))
@@ -172,8 +172,8 @@ func ValidFreq(freq, config string) error {
 }
 
 // True returns true if b is non-nil and true.
-// This is convenience function related to *bool files in config structs,
-// which is required for knowing when a bool config is explicitily set
+// This is a convenience function related to *bool fields in config structs,
+// which is required for knowing when a bool config is explicitly set
 // or not. If set, it's not changed; if not, it's set to the default value.
 // That makes a good config experience but a less than ideal code experience
 // because !*b will panic if b is nil, hence the need for this func.
@@ -277,7 +277,7 @@ func Vars(s string, params map[string]string, numbers bool) (string, error) {
 // setBool sets c to the value of b if c is nil (not set). Pointers are required
 // because var b bool is false by default whether set or not, so we can't tell if
 // it's explicitly set in config file. But var b *bool is only false if explicitly
-// set b=false, else it's nil, so no we can tell if the var is set or not.
+// set b=false, else it's nil, so now we can tell if the var is set or not.
 func setBool(c *bool, b *bool) *bool {
 	if c == nil && b != nil {
 		c = new(bool)

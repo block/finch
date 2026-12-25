@@ -214,7 +214,7 @@ func (g *IntRange) Copy() Generator {
 func (g *IntRange) Values(_ RunCount) []interface{} {
 	// MySQL BETWEEN is closed interval [min, max], so if random min (lower)
 	// is 10 and size is 3, then 10+3=13 but that's 4 values: 10, 11, 12, 13.
-	// So we -1 to make BETWEEEN 10 AND 12, which is 3 values.
+	// So we -1 to make BETWEEN 10 AND 12, which is 3 values.
 	lower := g.min + rand.Int63n(g.max-g.min)
 	upper := lower + g.size - 1
 	if upper > g.max {

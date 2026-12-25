@@ -122,7 +122,7 @@ func (c *Client) run(ctxFinch context.Context) error {
 	// Boot ack; don't continue on error because we're no longer in sync with server
 	log.Printf("[%s] Boot successful, notifying server", stageName)
 	if err := c.client.Send(ctxFinch, "/boot", nil, proto.R{1 * time.Second, 100 * time.Millisecond, 10}); err != nil {
-		log.Printf("[%s] Sending book ack to server failed: %s", stageName, err)
+		log.Printf("[%s] Sending boot ack to server failed: %s", stageName, err)
 		return err
 	}
 
